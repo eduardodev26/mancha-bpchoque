@@ -9,7 +9,6 @@ import requests
 import streamlit as st
 
 # ---------- Configuração ----------
-#https://docs.google.com/spreadsheets/d/1-I_NFtE9MIWdw5cqHXY4iygWnOQH8evq/edit?usp=sharing&ouid=109094311936623122566&rtpof=true&sd=true.
 def _config(chave: str) -> str:
     try:
         if chave in st.secrets:
