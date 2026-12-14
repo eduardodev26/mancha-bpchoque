@@ -9,10 +9,19 @@ import requests
 import streamlit as st
 
 # ---------- Configuração ----------
-# Link DIRETO de download da planilha .xlsx (não a página de visualização).
-DATA_URL = os.environ.get("MANCHA_DATA_URL", "")
+#https://docs.google.com/spreadsheets/d/1-I_NFtE9MIWdw5cqHXY4iygWnOQH8evq/edit?usp=sharing&ouid=109094311936623122566&rtpof=true&sd=true.
+def _config(chave: str) -> str:
+    try:
+        if chave in st.secrets:
+            return str(st.secrets[chave])
+    except Exception:
+        pass
+    return os.environ.get(chave, "")
+
+
+DATA_URL = _config("MANCHA_DATA_URL")
 # Opcional: GeoJSON das zonas para mapa coroplético. Vazio = mapa em blocos.
-GEOJSON_URL = os.environ.get("MANCHA_GEOJSON_URL", "")
+GEOJSON_URL = _config("MANCHA_GEOJSON_URL")
 GEOJSON_CAMPO = "name"  # propriedade do GeoJSON com o nome da zona
 ABA = "Dados"
 CENTRO_PALMAS = {"lat": -10.18, "lon": -48.33}
